@@ -1,0 +1,174 @@
+/* ============================================================
+   monthly-report-generator — shared A4 report stylesheet
+   Used by formal.html and modern.html (inlined at build time).
+   Fonts are local Anuphan files copied next to the output HTML.
+   ============================================================ */
+
+@font-face{font-family:"Anuphan";src:url("assets/fonts/Anuphan-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Anuphan";src:url("assets/fonts/Anuphan-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"Anuphan";src:url("assets/fonts/Anuphan-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:"Anuphan";src:url("assets/fonts/Anuphan-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:block}
+
+:root{
+  --navy:#1F3864;
+  --navy-soft:#3a5286;
+  --ink:#1b1f27;
+  --muted:#6b7280;
+  --faint:#9aa1ac;
+  --line:#e7e9ee;
+  --line2:#d5d9e0;
+  --paper:#ffffff;
+  --pos:#1f7a4d;
+  --warn:#b45309;
+  --kpi-bg:#f4f6fa;
+  --bar-prev:#cdd3dd;
+  --bar-target:#b7c0d6;
+  --page-w:210mm;
+  --page-h:297mm;
+  --pad:17mm;
+  --fs-body:10.2pt;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#eceef1;
+  font-family:"Anuphan",sans-serif;
+  color:var(--ink);
+  font-size:var(--fs-body);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.mono{font-family:"Consolas","Anuphan",monospace}
+.pos{color:var(--pos);font-weight:600}
+.neg{color:#b42318;font-weight:600}
+
+/* ---------- page scaffold ---------- */
+.deck{display:flex;flex-direction:column;align-items:center;gap:22px;padding:28px 16px 60px}
+.page{
+  position:relative;
+  width:var(--page-w);min-height:var(--page-h);
+  background:var(--paper);
+  padding:var(--pad) var(--pad) 14mm;
+  box-shadow:0 1px 0 rgba(20,30,60,.04),0 18px 50px -22px rgba(20,30,60,.32);
+  overflow:hidden;
+}
+.page-footer{
+  position:absolute;left:var(--pad);right:var(--pad);bottom:9mm;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:5px;border-top:1px solid var(--line);
+  font-size:8pt;color:var(--faint);letter-spacing:.02em;
+}
+.page-footer .mono{font-size:7.6pt;letter-spacing:.06em}
+
+/* ---------- masthead ---------- */
+.masthead{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-slot{
+  width:46px;height:46px;flex:0 0 auto;border-radius:9px;
+  background:repeating-linear-gradient(135deg,#eef0f4 0 7px,#e4e7ee 7px 14px);
+  border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Consolas",monospace;font-size:7pt;color:#9aa1ac;letter-spacing:.08em;
+}
+.brand .co{line-height:1.25}
+.brand .co b{font-weight:600;font-size:11.5pt;color:var(--ink)}
+.brand .co span{display:block;font-size:8.4pt;color:var(--muted)}
+.masthead .doc-tag{font-family:"Consolas",monospace;font-size:8pt;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;text-align:right;line-height:1.5}
+
+/* ---------- cover ---------- */
+.cover{display:flex;flex-direction:column;min-height:calc(var(--page-h) - 2*var(--pad) - 14mm)}
+.cover-mid{margin-top:auto;margin-bottom:auto}
+.cover .eyebrow{font-family:"Consolas",monospace;font-size:8.6pt;letter-spacing:.28em;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
+.cover h1{font-size:31pt;line-height:1.12;font-weight:600;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.cover .month{font-size:17pt;font-weight:400;color:var(--navy);margin-top:10px}
+.cover .rule{height:2px;width:64px;background:var(--navy);margin:26px 0 0}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;max-width:430px;margin-top:30px}
+.cover-meta .k{font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:3px;font-family:"Consolas",monospace}
+.cover-meta .v{font-size:10.5pt;color:var(--ink);font-weight:500}
+
+/* ---------- section header ---------- */
+.sec{margin-top:12mm}
+.sec.first{margin-top:7mm}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:7px;margin-bottom:12px}
+.sec-head .no{font-family:"Consolas",monospace;font-size:10pt;color:var(--navy);font-weight:500}
+.sec-head h2{font-size:14pt;font-weight:600;margin:0;letter-spacing:-.005em}
+.sec-head .en{margin-left:auto;font-family:"Consolas",monospace;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);align-self:center}
+.lead{color:var(--muted);margin:0 0 12px;max-width:62ch}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr)}
+.kpi{padding:4px 14px;border-left:1px solid var(--line)}
+.kpi:first-child{padding-left:0;border-left:0}
+.kpi .n{font-size:18pt;font-weight:600;letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .n.pos{color:var(--pos)}
+.kpi .den{font-size:10.5pt;color:var(--faint);font-weight:400}
+.kpi .l{font-size:8.6pt;color:var(--muted);margin-top:4px}
+
+/* ---------- highlights ---------- */
+.hl{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:8px}
+.hl li{position:relative;padding-left:18px;color:var(--ink)}
+.hl li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--navy)}
+.hl b{font-weight:600}
+
+/* ---------- two-column layout ---------- */
+.row2{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:start}
+.row2.eq{grid-template-columns:1fr 1fr;gap:26px}
+
+/* ---------- chart ---------- */
+.chart-card{border:1px solid var(--line);border-radius:10px;padding:15px 15px 12px}
+.chart-card .ct{font-size:9pt;font-weight:600;color:var(--ink)}
+.chart-card .cs{font-size:7.8pt;color:var(--faint);font-family:"Consolas",monospace;letter-spacing:.04em;margin-bottom:12px}
+.plot{position:relative;height:150px;display:flex;align-items:flex-end;gap:18px;padding-top:18px}
+.tline{position:absolute;left:0;right:0;border-top:1.5px dashed var(--navy-soft)}
+.tline .tl-lab{position:absolute;right:0;top:-15px;font-size:7.2pt;color:var(--navy-soft);font-family:"Consolas",monospace;background:#fff;padding-left:5px}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar{width:100%;max-width:64px;border-radius:5px 5px 0 0;position:relative}
+.bar.prev{background:var(--bar-prev)}
+.bar.target{background:var(--bar-target)}
+.bar.actual{background:var(--navy)}
+.bar .bv{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:8pt;font-weight:600;font-variant-numeric:tabular-nums}
+.blab{margin-top:7px;font-size:8.2pt;color:var(--muted);text-align:center}
+.chart-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.chart-foot .badge{background:#eaf3ee;color:var(--pos);font-weight:600;font-size:8.4pt;padding:3px 10px;border-radius:999px}
+.chart-foot .badge.neg{background:#fdecea;color:#b42318}
+.chart-foot .ng{font-size:8pt;color:var(--muted)}
+
+/* ---------- tables ---------- */
+table.tbl{width:100%;border-collapse:collapse;font-size:9.4pt}
+table.tbl thead th{text-align:left;font-weight:600;color:var(--navy);font-size:8.4pt;letter-spacing:.03em;text-transform:uppercase;padding:7px 9px;border-bottom:1.5px solid var(--navy)}
+table.tbl tbody td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.tbl td.ctr,table.tbl th.ctr{text-align:center}
+table.tbl tbody tr.total td{font-weight:600;color:var(--navy);border-top:1.5px solid var(--navy);border-bottom:0}
+.tag{display:inline-block;font-size:8pt;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.up{background:#eaf3ee;color:var(--pos)}
+.tag.flat{background:#eef0f4;color:var(--muted)}
+.tag.watch{background:#fbf0e2;color:var(--warn)}
+.tag.down{background:#fdecea;color:#b42318}
+.star{font-family:"Consolas",monospace;font-size:7.4pt;color:var(--navy);letter-spacing:.05em;margin-left:6px}
+
+/* ---------- issues ---------- */
+.prob{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:11px}
+.prob li{padding-left:18px;position:relative}
+.prob li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--warn)}
+.prob .p{font-weight:600;color:var(--ink)}
+.prob .s{color:var(--muted);margin-top:2px}
+.prob .s b{color:var(--navy);font-weight:600}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:9px}
+.check li{display:flex;align-items:flex-start;gap:11px}
+.check .box{flex:0 0 auto;width:15px;height:15px;margin-top:2px;border:1.6px solid var(--navy);border-radius:4px}
+.check .ctxt b{font-weight:600}
+.check .owner{font-family:"Consolas",monospace;font-size:7.8pt;color:var(--faint);letter-spacing:.03em}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .deck{padding:0;gap:0}
+  .page{width:210mm;height:297mm;min-height:auto;box-shadow:none;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto}
+}

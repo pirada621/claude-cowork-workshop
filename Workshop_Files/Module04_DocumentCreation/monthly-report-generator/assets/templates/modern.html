@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{meta.documentTitle}}</title>
+<style>
+{{CSS}}
+</style>
+<style>
+/* ============ MODERN VARIANT ============ */
+body{background:#eef1f5}
+.cover-page::before{content:"";position:absolute;top:0;left:0;right:0;height:10mm;background:var(--navy)}
+.cover{align-items:stretch;text-align:left}
+.cover-inner{padding:0;display:flex;flex-direction:column;min-height:calc(var(--page-h) - 2*var(--pad) - 14mm)}
+.cover .eyebrow{margin-top:12mm}
+.cover h1{font-size:34pt;font-weight:600;line-height:1.1}
+.cover .month{font-size:18pt}
+.cover .rule{width:54px;height:3px}
+.cover-meta{justify-items:start;text-align:left;margin-left:0}
+.cover-meta .v{font-weight:500}
+.sec-head{background:transparent;border:0;border-left:4px solid var(--navy);border-bottom:1px solid var(--line2);padding:0 0 8px 11px;margin-bottom:12px;border-radius:0}
+.sec-head .no{color:var(--navy);opacity:.55}
+.sec-head h2{color:var(--ink);font-size:14pt}
+.sec-head .en{color:var(--faint)}
+.kpis{grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--kpi-bg);border:0;border-radius:10px;padding:12px 14px}
+.kpi:first-child{padding-left:14px}
+.kpi .n{font-size:16.5pt}
+.chart-card{background:#f7f9fc;border:0;border-radius:12px}
+.tline .tl-lab{background:#f7f9fc}
+table.tbl{border:0}
+table.tbl thead th{background:#f6f8fb;color:var(--navy);border-bottom:1.5px solid var(--navy);border-right:0}
+table.tbl tbody td{border-bottom:1px solid var(--line);border-right:0}
+table.tbl tbody tr:nth-child(even){background:#fafbfd}
+table.tbl tbody tr.total{background:#f4f6fa}
+table.tbl tbody tr.total td{border-top:1px solid var(--navy)}
+.prob li::before{border-radius:50%;background:var(--navy-soft);width:6px;height:6px}
+.check .box{border-radius:3px;border-color:var(--navy-soft)}
+/* Page 2: table first, then a full-width chart. Stacking keeps the summary
+   spread balanced and matches the Word layout, without leaving a large empty
+   band at the bottom of the page. */
+.page-summary .sec + .sec{margin-top:10mm}
+.page-summary .row2{grid-template-columns:1fr;gap:14px;min-height:0;align-items:start}
+.page-summary .chart-card{display:flex;flex-direction:column}
+.page-summary .plot{flex:0 0 auto;height:175px;min-height:0;gap:80px;padding-left:60px;padding-right:60px}
+.page-summary .bar{max-width:96px}
+.page-summary .bv{top:-20px;line-height:1.1;background:#f7f9fc;padding:0 5px;border-radius:3px}
+.page-summary .chart-foot{margin-top:10px}
+.page-summary .hl li{margin-bottom:4px}
+</style>
+</head>
+<body class="variant-modern">
+
+<div class="deck">
+
+  <!-- ============ PAGE 1 — COVER ============ -->
+  <section class="page cover-page">
+    <div class="cover">
+      <div class="cover-inner">
+        <div class="masthead">
+          <div class="brand">
+            <div class="logo-slot">LOGO</div>
+            <div class="co"><b>{{meta.company}}</b><span>{{meta.department}}</span></div>
+          </div>
+          <div class="doc-tag">{{meta.docTagTop}}<br>{{meta.fiscalTag}}</div>
+        </div>
+
+        <div class="cover-mid">
+          <div class="eyebrow">{{meta.eyebrow}}</div>
+          <h1>{{meta.titleLine1}}<br>{{meta.titleLine2}}</h1>
+          <div class="month">ประจำเดือน{{meta.monthLabel}}</div>
+          <div class="rule"></div>
+          <div class="cover-meta">
+            <div><div class="k">รอบรายงาน</div><div class="v">{{meta.period}}</div></div>
+            <div><div class="k">วันที่จัดทำ</div><div class="v">{{meta.preparedDate}}</div></div>
+            <div><div class="k">จัดทำโดย</div><div class="v">{{meta.preparedBy}}</div></div>
+            <div><div class="k">ผู้อนุมัติ</div><div class="v">{{meta.approvedBy}}</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer"><span>{{meta.company}} — {{meta.footerNote}}</span><span class="mono">หน้า 1 / 3</span></div>
+  </section>
+
+  <!-- ============ PAGE 2 ============ -->
+  <section class="page page-summary">
+    <div class="masthead" style="margin-bottom:1mm;">
+      <div class="brand"><div class="logo-slot" style="width:34px;height:34px;font-size:6pt;">LOGO</div><div class="co"><b style="font-size:10pt;">{{meta.company}}</b><span style="font-size:7.6pt;">{{meta.runningTitle}}</span></div></div>
+      <div class="doc-tag" style="font-size:7pt;">{{meta.shortTag}}<br>{{meta.monthShort}}</div>
+    </div>
+
+    <div class="sec first">
+      <div class="sec-head"><span class="no">01</span><h2>บทสรุปสำหรับผู้บริหาร</h2><span class="en">Executive Summary</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">{{kpi.total}}</div><div class="l">ยอดขายรวม (บาท)</div></div>
+        <div class="kpi"><div class="n {{kpi.achievementClass}}">{{kpi.achievement}}</div><div class="l">เทียบกับเป้าหมาย</div></div>
+        <div class="kpi"><div class="n {{kpi.momClass}}">{{kpi.mom}}</div><div class="l">เติบโตจากเดือนก่อน</div></div>
+        <div class="kpi"><div class="n">{{kpi.satisfaction}}<span class="den"> / 5.0</span></div><div class="l">ความพึงพอใจลูกค้า</div></div>
+      </div>
+      <ul class="hl">
+        {{#highlights}}<li>{{html}}</li>{{/highlights}}
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="no">02</span><h2>ผลการดำเนินงาน</h2><span class="en">Performance · Target vs Actual</span></div>
+      <div class="row2">
+        <table class="tbl">
+          <thead><tr><th>ตัวชี้วัด</th><th class="num">เป้าหมาย</th><th class="num">ผลจริง</th><th class="ctr">สถานะ</th></tr></thead>
+          <tbody>
+            <tr><td>ยอดขายรวม (บาท)</td><td class="num">{{perf.target}}</td><td class="num">{{perf.actual}}</td><td class="ctr"><span class="tag {{perf.classTarget}}">{{perf.statusTarget}}</span></td></tr>
+            <tr><td>เทียบเดือนก่อน</td><td class="num">{{perf.momPrev}}</td><td class="num">{{perf.actual}}</td><td class="ctr"><span class="tag {{perf.classMom}}">{{perf.statusMom}}</span></td></tr>
+            <tr><td>ลูกค้าใหม่ (ราย)</td><td class="num">—</td><td class="num">{{perf.newCustomers}}</td><td class="ctr"><span class="tag {{perf.classNew}}">{{perf.statusNew}}</span></td></tr>
+            <tr><td>ลูกค้า Active (ราย)</td><td class="num">—</td><td class="num">{{perf.activeCustomers}}</td><td class="ctr"><span class="tag {{perf.classActive}}">{{perf.statusActive}}</span></td></tr>
+            <tr><td>ลูกค้ายกเลิก / Churn</td><td class="num">—</td><td class="num">{{perf.churn}}</td><td class="ctr"><span class="tag {{perf.classChurn}}">{{perf.statusChurn}}</span></td></tr>
+            <tr><td>ความพึงพอใจ (เต็ม 5)</td><td class="num">—</td><td class="num">{{perf.satisfaction}}</td><td class="ctr"><span class="tag {{perf.classSat}}">{{perf.statusSat}}</span></td></tr>
+          </tbody>
+        </table>
+        <div class="chart-card">
+          <div class="ct">ยอดขาย เทียบเป้าหมาย</div>
+          <div class="cs">หน่วย: ล้านบาท</div>
+          <div class="plot">
+            <div class="tline" style="bottom:{{chart.targetLinePct}}%;"><span class="tl-lab">เป้า {{chart.targetShort}}</span></div>
+            <div class="bcol"><div class="bar prev" style="height:{{chart.prevPct}}%;"><span class="bv">{{chart.prevShort}}</span></div><div class="blab">{{meta.prevMonthShort}}</div></div>
+            <div class="bcol"><div class="bar target" style="height:{{chart.targetPct}}%;"><span class="bv">{{chart.targetShort}}</span></div><div class="blab">เป้าหมาย</div></div>
+            <div class="bcol"><div class="bar actual" style="height:{{chart.actualPct}}%;"><span class="bv">{{chart.actualShort}}</span></div><div class="blab">ผลจริง {{meta.monthShort}}</div></div>
+          </div>
+          <div class="chart-foot"><span class="badge {{chart.badgeClass}}">{{chart.badge}}</span><span class="ng">{{chart.deltaText}}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer"><span>{{meta.company}} — {{meta.footerNote}}</span><span class="mono">หน้า 2 / 3</span></div>
+  </section>
+
+  <!-- ============ PAGE 3 ============ -->
+  <section class="page">
+    <div class="masthead" style="margin-bottom:1mm;">
+      <div class="brand"><div class="logo-slot" style="width:34px;height:34px;font-size:6pt;">LOGO</div><div class="co"><b style="font-size:10pt;">{{meta.company}}</b><span style="font-size:7.6pt;">{{meta.runningTitle}}</span></div></div>
+      <div class="doc-tag" style="font-size:7pt;">{{meta.shortTag}}<br>{{meta.monthShort}}</div>
+    </div>
+
+    <div class="row2 eq">
+      <div class="sec" style="margin-top:7mm;">
+        <div class="sec-head"><span class="no">03</span><h2>สินค้าขายดี</h2><span class="en">Top {{productCount}}</span></div>
+        <table class="tbl">
+          <thead><tr><th class="ctr">#</th><th>สินค้า</th><th class="num">จำนวน</th><th class="num">ยอดขาย</th></tr></thead>
+          <tbody>
+            {{#products}}<tr><td class="ctr">{{rank}}</td><td>{{name}}</td><td class="num">{{units}}</td><td class="num">{{revenue}}</td></tr>{{/products}}
+            <tr class="total"><td></td><td>รวมทั้งสิ้น</td><td class="num">{{productTotal.units}}</td><td class="num">{{productTotal.revenue}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sec" style="margin-top:7mm;">
+        <div class="sec-head"><span class="no">04</span><h2>ผลงานทีมขาย</h2><span class="en">Sales Team</span></div>
+        <table class="tbl">
+          <thead><tr><th class="ctr">#</th><th>พนักงานขาย</th><th class="num">ยอดขาย</th><th class="num">สัดส่วน</th></tr></thead>
+          <tbody>
+            {{#team}}<tr><td class="ctr">{{rank}}</td><td>{{name}}{{topBadge}}</td><td class="num">{{revenue}}</td><td class="num">{{share}}</td></tr>{{/team}}
+            <tr class="total"><td></td><td>รวมทั้งทีม</td><td class="num">{{teamTotal.revenue}}</td><td class="num">100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="no">05</span><h2>ปัญหาและแนวทางแก้ไข</h2><span class="en">Issues &amp; Actions</span></div>
+      <ul class="prob">
+        {{#issues}}<li><div class="p">{{problem}}</div><div class="s"><b>แนวทาง:</b> {{action}}</div></li>{{/issues}}
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="no">06</span><h2>แผนงาน{{meta.nextMonthLabel}}</h2><span class="en">Next Month Plan</span></div>
+      <ul class="check">
+        {{#plan}}<li><span class="box"></span><span class="ctxt"><b>{{task}}</b>{{ownerHtml}}</span></li>{{/plan}}
+      </ul>
+    </div>
+
+    <div class="page-footer"><span>{{meta.company}} — {{meta.footerNote}}</span><span class="mono">หน้า 3 / 3</span></div>
+  </section>
+
+</div>
+
+</body>
+</html>

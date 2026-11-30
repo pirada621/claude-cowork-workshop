@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build / intermediate artifacts
+**/build/
+**/.build/
+**/preview/
+**/preview_png/
+**/test-output/
+
+# Stray generated decks (final deck lives in output/)
+q1-2569-presentation/*.pptx
+
+# Logs & temp
+*.log
+*.tmp
+
+# OS metadata
+Thumbs.db
+desktop.ini
+.DS_Store
