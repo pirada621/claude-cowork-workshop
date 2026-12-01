@@ -1,0 +1,616 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.bq{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.bq-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.3}
+.bq-lede{margin:var(--cds-gap-sm) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);line-height:1.7}
+.bq-lede b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.bq-src{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0}
+.bq-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--cds-gap-md)}
+.bq-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.bq-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bq-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere}
+.bq-name{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);line-height:1.35;overflow-wrap:anywhere}
+.bq-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums;line-height:1.5}
+.bq-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--cds-gap-md)}
+.bq-section{display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0}
+.bq-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.bq-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0;line-height:1.6}
+.bq-chart{position:relative;min-height:300px;width:100%}
+.bq-chart svg{display:block;overflow:visible}
+.bq-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.bq-chart .bq-donut-total{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);fill:var(--color-fg)}
+.bq-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);list-style:none;margin:0;padding:0}
+.bq-legend li{display:flex;align-items:center;gap:6px}
+.bq-legend .v{color:var(--color-fg);font-variant-numeric:tabular-nums}
+.bq-sw{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.bq-sw-q2{background:var(--cds-chart-muted)}
+.bq-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);white-space:nowrap;opacity:0;z-index:2;font-variant-numeric:tabular-nums;line-height:1.5}
+.bq-tip .m{color:var(--cds-text-secondary)}
+.bq-tablewrap{overflow-x:auto}
+.bq-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.bq-table th,.bq-table td{padding:var(--cds-pad-sm) var(--cds-pad-md);border-bottom:1px solid var(--color-border-line);text-align:left;vertical-align:top}
+.bq-table th{white-space:nowrap}
+.bq-table .n{text-align:right;white-space:nowrap}
+.bq-table td.bq-muted{color:var(--color-fg-muted)}
+.bq-table th button{all:unset;cursor:pointer;font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bq-table th button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.bq-table th[aria-sort="ascending"] button::after{content:" ▲"}
+.bq-table th[aria-sort="descending"] button::after{content:" ▼"}
+.bq-table tfoot td{font-weight:var(--cds-font-weight-medium);border-bottom:none}
+.bq-error{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+</style>
+
+<div class="bq">
+  <header id="overview">
+    <h1 class="bq-title">งบประมาณ Q3/2569 (ฉบับร่าง v2)</h1>
+    <p class="bq-lede" data-read lang="th">งบ Q3 เสนอรวม <b class="dash-skeleton" data-draw="l-total" data-source="kpi" data-field="total_q3" data-row="0">—</b> บาท <span data-draw="l-dir">—</span> <b class="dash-skeleton" data-draw="l-growth" data-source="kpi" data-field="growth_pct" data-row="0">—</b> จาก Q2 หมวดที่โตเร็วที่สุดคือ <b class="dash-skeleton" data-draw="l-cat" data-source="kpi" data-field="top_cat" data-row="0">—</b> และแผนกที่ได้งบสูงสุดคือ <b class="dash-skeleton" data-draw="l-dept" data-source="kpi" data-field="top_dept" data-row="0">—</b></p>
+    <p class="bq-src">ข้อมูลดึงสดจาก Q3_Budget_Draft_v2.xlsx และ 04_financial_statement_q1q4.csv ใน Google Drive ทุกครั้งที่เปิดหน้า</p>
+  </header>
+
+  <div class="bq-kpis" id="kpis">
+    <div class="bq-card" id="kpi-total">
+      <span class="bq-label">งบรวม Q3 (เสนอ)</span>
+      <span class="bq-big dash-skeleton" data-draw="k-total" data-source="kpi" data-field="total_q3" data-row="0">—</span>
+      <span class="bq-sub">บาท · Q2 จริง <span data-draw="k-total-q2" data-source="kpi" data-field="total_q2" data-row="0">—</span> บาท</span>
+    </div>
+    <div class="bq-card" id="kpi-growth">
+      <span class="bq-label">% เปลี่ยนแปลงจาก Q2</span>
+      <span class="bq-big dash-skeleton" data-draw="k-growth" data-source="kpi" data-field="growth_pct" data-row="0">—</span>
+      <span class="bq-sub"><span data-draw="k-diff" data-source="kpi" data-field="diff" data-row="0">—</span> บาท เทียบ Q2 จริง</span>
+    </div>
+    <div class="bq-card" id="kpi-fastest">
+      <span class="bq-label">หมวดที่โตเร็วที่สุด</span>
+      <span class="bq-name dash-skeleton" data-draw="k-cat" data-source="kpi" data-field="top_cat" data-row="0">—</span>
+      <span class="bq-sub"><span data-draw="k-cat-growth" data-source="kpi" data-field="top_cat_growth" data-row="0">—</span> · <span data-draw="k-cat-q2" data-source="kpi" data-field="top_cat_q2" data-row="0">—</span> → <span data-draw="k-cat-q3" data-source="kpi" data-field="top_cat_q3" data-row="0">—</span> บาท</span>
+    </div>
+    <div class="bq-card" id="kpi-dept">
+      <span class="bq-label">แผนกที่ได้งบ Q3 สูงสุด</span>
+      <span class="bq-name dash-skeleton" data-draw="k-dept" data-source="kpi" data-field="top_dept" data-row="0">—</span>
+      <span class="bq-sub"><span data-draw="k-dept-budget" data-source="kpi" data-field="top_dept_budget" data-row="0">—</span> บาท · <span data-draw="k-dept-share" data-source="kpi" data-field="top_dept_share" data-row="0">—</span> ของงบแผนกทั้งหมด</span>
+    </div>
+  </div>
+
+  <div class="bq-grid2">
+    <section class="bq-section" id="chart-categories">
+      <h2 class="bq-h2">งบ Q2 จริง เทียบ Q3 เสนอ ตามหมวด</h2>
+      <ul class="bq-legend">
+        <li><span class="bq-sw bq-sw-q2"></span>Q2 จริง</li>
+        <li><span class="bq-sw bq-sw-q3"></span>Q3 เสนอ</li>
+      </ul>
+      <div class="bq-chart dash-skeleton" data-draw="bars" data-source="categories" data-fetchpriority="high"></div>
+    </section>
+    <section class="bq-section" id="chart-departments">
+      <h2 class="bq-h2">สัดส่วนงบ Q3 ตามแผนก</h2>
+      <div class="bq-chart dash-skeleton" data-draw="donut" data-source="departments"></div>
+      <ul class="bq-legend" data-draw="dept-legend" data-source="departments"></ul>
+    </section>
+  </div>
+
+  <section class="bq-section" id="budget-vs-revenue">
+    <h2 class="bq-h2">งบประมาณเทียบรายได้จริง</h2>
+    <p class="bq-lede" data-read lang="th">งบ Q2 (จริง) คิดเป็น <b class="dash-skeleton" data-draw="rv-q2" data-source="budget_vs_rev" data-field="budget_pct_of_revenue" data-where="quarter_key=Q2">—</b> ของรายได้ไตรมาสเดียวกัน และงบ Q3 (เสนอ) คิดเป็น <b class="dash-skeleton" data-draw="rv-q3" data-source="budget_vs_rev" data-field="budget_pct_of_revenue" data-where="quarter_key=Q3">—</b></p>
+    <ul class="bq-legend">
+      <li><span class="bq-sw bq-sw-rev"></span>รายได้จริง</li>
+      <li><span class="bq-sw bq-sw-q3"></span>งบประมาณ (Q2 จริง / Q3 เสนอ)</li>
+    </ul>
+    <div class="bq-grid2">
+      <div class="bq-chart dash-skeleton" data-draw="rev" data-source="budget_vs_rev"></div>
+      <div class="bq-tablewrap">
+        <table class="bq-table" data-source="budget_vs_rev" data-row-key="quarter">
+          <thead><tr>
+            <th data-field="quarter">ไตรมาส</th>
+            <th class="n" data-field="revenue">รายได้จริง (บาท)</th>
+            <th class="n" data-field="budget">งบประมาณ (บาท)</th>
+            <th class="n" data-field="budget_pct_of_revenue">งบ / รายได้</th>
+          </tr></thead>
+          <tbody data-draw="rev-rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="bq-note" data-read lang="th">หมายเหตุ: ไฟล์งบการเงินเป็นข้อมูลปี <span data-draw="fs-year" data-source="financials" data-field="quarter">—</span> ส่วนงบประมาณเป็นไตรมาสของปี 2569 (ค.ศ. 2026) จึงจับคู่ตามไตรมาสเดียวกัน (Q2 กับ Q2, Q3 กับ Q3) งบประมาณนี้เป็นงบรายจ่ายทุกหมวดของบริษัท จึงไม่ใช่ตัวเลขชุดเดียวกับ Operating Expenses ในงบการเงิน</p>
+  </section>
+
+  <section class="bq-section" id="table-categories">
+    <h2 class="bq-h2">รายละเอียดตามหมวด</h2>
+    <p class="bq-note">กดหัวคอลัมน์เพื่อจัดเรียง</p>
+    <div class="bq-tablewrap">
+      <table class="bq-table" data-sort="cat" data-rows="cat-rows" data-source="categories" data-row-key="category">
+        <thead><tr>
+          <th data-field="category" aria-sort="none"><button type="button">หมวดงบประมาณ</button></th>
+          <th class="n" data-field="q2" aria-sort="none"><button type="button">Q2 จริง (บาท)</button></th>
+          <th class="n" data-field="q3" aria-sort="descending"><button type="button">Q3 เสนอ (บาท)</button></th>
+          <th class="n" data-field="change_pct" aria-sort="none"><button type="button">เปลี่ยนแปลง</button></th>
+          <th data-field="note" aria-sort="none"><button type="button">หมายเหตุ</button></th>
+        </tr></thead>
+        <tbody data-draw="cat-rows"></tbody>
+        <tfoot><tr>
+          <td>รวมทั้งสิ้น</td>
+          <td class="n" data-draw="f-q2" data-source="kpi" data-field="total_q2" data-row="0"></td>
+          <td class="n" data-draw="f-q3" data-source="kpi" data-field="total_q3" data-row="0"></td>
+          <td class="n" data-draw="f-growth" data-source="kpi" data-field="growth_pct" data-row="0"></td>
+          <td></td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="bq-section" id="table-departments">
+    <h2 class="bq-h2">รายละเอียดตามแผนก</h2>
+    <div class="bq-tablewrap">
+      <table class="bq-table" data-sort="dept" data-rows="dept-rows" data-source="departments" data-row-key="department">
+        <thead><tr>
+          <th data-field="department" aria-sort="none"><button type="button">แผนก</button></th>
+          <th class="n" data-field="budget_q3" aria-sort="descending"><button type="button">งบ Q3 (บาท)</button></th>
+          <th class="n" data-field="share_pct" aria-sort="none"><button type="button">สัดส่วน</button></th>
+        </tr></thead>
+        <tbody data-draw="dept-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+dash.loader('categories', {
+  description: 'แตกไฟล์ .xlsx ที่ Google Drive ส่งมา แล้วอ่านตารางใต้หัว "หมวดงบประมาณ" ในชีต Summary จนถึงแถว "รวมทั้งสิ้น"',
+  fn: async ({answer, items, call, args}) => {
+    let b64 = null;
+    const seen = new Set();
+    const walk = (v) => {
+      if (b64 || v == null) return;
+      if (typeof v === 'string') { if (v.length > 200 && v.includes('UEsDB')) { const m = v.replace(/\s+/g, '').match(/UEsDB[A-Za-z0-9+/]+={0,2}/); if (m) b64 = m[0]; } return; }
+      if (typeof v === 'object' && !seen.has(v)) { seen.add(v); for (const k of Object.keys(v)) walk(v[k]); }
+    };
+    walk(answer); walk(items);
+    const grids = [];
+    if (b64) {
+      const bin = atob(b64); const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const dv = new DataView(u8.buffer); const dec = new TextDecoder();
+      let eocd = -1;
+      for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      if (eocd < 0) throw new Error('ไฟล์ .xlsx อ่านไม่ได้ (ไม่พบสารบัญของไฟล์)');
+      const files = {}; let p = dv.getUint32(eocd + 16, true);
+      for (let n = dv.getUint16(eocd + 10, true); n > 0; n--) {
+        const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+        files[dec.decode(u8.subarray(p + 46, p + 46 + nlen))] = {method: dv.getUint16(p + 10, true), size: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true)};
+        p += 46 + nlen + elen + clen;
+      }
+      const entry = async (name) => {
+        const f = files[name]; if (!f) return null;
+        const start = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true);
+        const data = u8.subarray(start, start + f.size);
+        if (f.method === 0) return dec.decode(data);
+        if (f.method !== 8) throw new Error('ไฟล์ .xlsx ใช้การบีบอัดที่อ่านไม่ได้');
+        return dec.decode(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      };
+      const xml = (s) => new DOMParser().parseFromString(s, 'application/xml').documentElement;
+      const kids = (el, tag) => Array.from(el.getElementsByTagName('*')).filter((e) => e.localName === tag);
+      const shared = [];
+      const ss = await entry('xl/sharedStrings.xml');
+      if (ss) for (const si of kids(xml(ss), 'si')) shared.push(kids(si, 't').map((t) => t.textContent).join(''));
+      const target = {};
+      for (const r of kids(xml(await entry('xl/_rels/workbook.xml.rels')), 'Relationship')) target[r.getAttribute('Id')] = r.getAttribute('Target');
+      for (const sh of kids(xml(await entry('xl/workbook.xml')), 'sheet')) {
+        const idAttr = Array.from(sh.attributes).find((a) => a.localName === 'id');
+        let t = target[idAttr ? idAttr.value : ''] || '';
+        t = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '');
+        const body = await entry(t); if (!body) continue;
+        const rows = [];
+        for (const row of kids(xml(body), 'row')) {
+          const cells = [];
+          for (const c of kids(row, 'c')) {
+            let ci = 0; for (const ch of (c.getAttribute('r') || '').replace(/[0-9]/g, '')) ci = ci * 26 + ch.charCodeAt(0) - 64;
+            const type = c.getAttribute('t'); const v = kids(c, 'v')[0]; const vt = v ? v.textContent : null;
+            let val = null;
+            if (type === 'inlineStr') val = kids(c, 't').map((x) => x.textContent).join('');
+            else if (type === 's') val = shared[Number(vt)] ?? null;
+            else if (type === 'str' || type === 'e') val = vt;
+            else if (type === 'b') val = vt === '1';
+            else val = vt == null || vt === '' ? null : Number(vt);
+            cells[ci > 0 ? ci - 1 : cells.length] = val;
+          }
+          const ri = Number(row.getAttribute('r'));
+          rows[ri > 0 ? ri - 1 : rows.length] = cells;
+        }
+        grids.push({name: sh.getAttribute('name'), rows: Array.from(rows, (r) => r || [])});
+      }
+    } else {
+      const res = await call('read_file_content', {fileId: args.fileId});
+      let text = null;
+      const find = (v) => { if (text != null || v == null) return; if (typeof v === 'string') { if (v.includes('\n') && v.includes(',')) text = v; return; } if (typeof v === 'object') for (const k of Object.keys(v)) find(v[k]); };
+      find(res);
+      if (text == null) throw new Error('Google Drive ไม่ได้ส่งเนื้อไฟล์ .xlsx กลับมา จึงอ่านตารางงบไม่ได้');
+      const line = (l) => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur.trim()); cur = ''; } else cur += ch; } out.push(cur.trim()); return out.map((x) => x === '' ? null : x); };
+      grids.push({name: '', rows: text.replace(/\\(.)/g, '$1').split(/\r?\n/).map(line)});
+    }
+    const txt = (v) => v == null ? '' : String(v).trim();
+    const num = (v) => { if (v == null || v === '') return null; if (typeof v === 'number') return v; const n = Number(String(v).replace(/[,\s]/g, '').replace('−', '-')); return Number.isFinite(n) ? n : null; };
+    const pct = (v) => { if (v == null || v === '') return null; if (typeof v === 'number') return Math.abs(v) < 2 ? Math.round(v * 1000) / 10 : v; return num(String(v).replace(/[%+]/g, '')); };
+    for (const g of grids) {
+      const rows = g.rows;
+      const h = rows.findIndex((r) => r && /หมวด/.test(txt(r[0])) && r.some((c) => /Q3/i.test(txt(c))));
+      if (h < 0) continue;
+      const hdr = rows[h].map(txt);
+      const col = (re, d) => { const i = hdr.findIndex((x) => re.test(x)); return i >= 0 ? i : d; };
+      const cQ2 = col(/Q2/i, 1), cQ3 = col(/Q3/i, 2), cP = col(/เปลี่ยนแปลง|%/, 3), cN = col(/หมายเหตุ|note/i, 4);
+      const data = [];
+      for (let i = h + 1; i < rows.length; i++) {
+        const r = rows[i] || []; const name = txt(r[0]);
+        if (!name) { if (data.length) break; continue; }
+        if (/^(รวม|total)/i.test(name)) break;
+        const q2 = num(r[cQ2]), q3 = num(r[cQ3]);
+        if (q2 == null && q3 == null) continue;
+        data.push({category: name, q2, q3, change_pct: pct(r[cP]), note: txt(r[cN]) || null});
+      }
+      return {data, columns: ['category', 'q2', 'q3', 'change_pct', 'note'], meta: [{label: 'ชีต', value: g.name || '(ข้อความจากไฟล์)'}]};
+    }
+    throw new Error('ไม่พบตารางที่มีหัวคอลัมน์ "หมวดงบประมาณ" ในไฟล์');
+  }
+});
+
+dash.loader('departments', {
+  description: 'แตกไฟล์ .xlsx ที่ Google Drive ส่งมา แล้วอ่านตารางใต้หัว "แผนก" ในชีต By_Department',
+  fn: async ({answer, items, call, args}) => {
+    let b64 = null;
+    const seen = new Set();
+    const walk = (v) => {
+      if (b64 || v == null) return;
+      if (typeof v === 'string') { if (v.length > 200 && v.includes('UEsDB')) { const m = v.replace(/\s+/g, '').match(/UEsDB[A-Za-z0-9+/]+={0,2}/); if (m) b64 = m[0]; } return; }
+      if (typeof v === 'object' && !seen.has(v)) { seen.add(v); for (const k of Object.keys(v)) walk(v[k]); }
+    };
+    walk(answer); walk(items);
+    const grids = [];
+    if (b64) {
+      const bin = atob(b64); const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const dv = new DataView(u8.buffer); const dec = new TextDecoder();
+      let eocd = -1;
+      for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      if (eocd < 0) throw new Error('ไฟล์ .xlsx อ่านไม่ได้ (ไม่พบสารบัญของไฟล์)');
+      const files = {}; let p = dv.getUint32(eocd + 16, true);
+      for (let n = dv.getUint16(eocd + 10, true); n > 0; n--) {
+        const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+        files[dec.decode(u8.subarray(p + 46, p + 46 + nlen))] = {method: dv.getUint16(p + 10, true), size: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true)};
+        p += 46 + nlen + elen + clen;
+      }
+      const entry = async (name) => {
+        const f = files[name]; if (!f) return null;
+        const start = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true);
+        const data = u8.subarray(start, start + f.size);
+        if (f.method === 0) return dec.decode(data);
+        if (f.method !== 8) throw new Error('ไฟล์ .xlsx ใช้การบีบอัดที่อ่านไม่ได้');
+        return dec.decode(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      };
+      const xml = (s) => new DOMParser().parseFromString(s, 'application/xml').documentElement;
+      const kids = (el, tag) => Array.from(el.getElementsByTagName('*')).filter((e) => e.localName === tag);
+      const shared = [];
+      const ss = await entry('xl/sharedStrings.xml');
+      if (ss) for (const si of kids(xml(ss), 'si')) shared.push(kids(si, 't').map((t) => t.textContent).join(''));
+      const target = {};
+      for (const r of kids(xml(await entry('xl/_rels/workbook.xml.rels')), 'Relationship')) target[r.getAttribute('Id')] = r.getAttribute('Target');
+      for (const sh of kids(xml(await entry('xl/workbook.xml')), 'sheet')) {
+        const idAttr = Array.from(sh.attributes).find((a) => a.localName === 'id');
+        let t = target[idAttr ? idAttr.value : ''] || '';
+        t = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '');
+        const body = await entry(t); if (!body) continue;
+        const rows = [];
+        for (const row of kids(xml(body), 'row')) {
+          const cells = [];
+          for (const c of kids(row, 'c')) {
+            let ci = 0; for (const ch of (c.getAttribute('r') || '').replace(/[0-9]/g, '')) ci = ci * 26 + ch.charCodeAt(0) - 64;
+            const type = c.getAttribute('t'); const v = kids(c, 'v')[0]; const vt = v ? v.textContent : null;
+            let val = null;
+            if (type === 'inlineStr') val = kids(c, 't').map((x) => x.textContent).join('');
+            else if (type === 's') val = shared[Number(vt)] ?? null;
+            else if (type === 'str' || type === 'e') val = vt;
+            else if (type === 'b') val = vt === '1';
+            else val = vt == null || vt === '' ? null : Number(vt);
+            cells[ci > 0 ? ci - 1 : cells.length] = val;
+          }
+          const ri = Number(row.getAttribute('r'));
+          rows[ri > 0 ? ri - 1 : rows.length] = cells;
+        }
+        grids.push({name: sh.getAttribute('name'), rows: Array.from(rows, (r) => r || [])});
+      }
+    } else {
+      const res = await call('read_file_content', {fileId: args.fileId});
+      let text = null;
+      const find = (v) => { if (text != null || v == null) return; if (typeof v === 'string') { if (v.includes('\n') && v.includes(',')) text = v; return; } if (typeof v === 'object') for (const k of Object.keys(v)) find(v[k]); };
+      find(res);
+      if (text == null) throw new Error('Google Drive ไม่ได้ส่งเนื้อไฟล์ .xlsx กลับมา จึงอ่านตารางแผนกไม่ได้');
+      const line = (l) => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur.trim()); cur = ''; } else cur += ch; } out.push(cur.trim()); return out.map((x) => x === '' ? null : x); };
+      grids.push({name: '', rows: text.replace(/\\(.)/g, '$1').split(/\r?\n/).map(line)});
+    }
+    const txt = (v) => v == null ? '' : String(v).trim();
+    const num = (v) => { if (v == null || v === '') return null; if (typeof v === 'number') return v; const n = Number(String(v).replace(/[,\s]/g, '').replace('−', '-')); return Number.isFinite(n) ? n : null; };
+    const pct = (v) => { if (v == null || v === '') return null; if (typeof v === 'number') return Math.abs(v) < 2 ? Math.round(v * 1000) / 10 : v; return num(String(v).replace(/[%+]/g, '')); };
+    for (const g of grids) {
+      const rows = g.rows;
+      const h = rows.findIndex((r) => r && /^(แผนก|department)/i.test(txt(r[0])) && r.filter((c) => txt(c)).length >= 2);
+      if (h < 0) continue;
+      const hdr = rows[h].map(txt);
+      const col = (re, d) => { const i = hdr.findIndex((x) => re.test(x)); return i >= 0 ? i : d; };
+      const cB = col(/^งบ|budget/i, 1), cS = col(/สัดส่วน|share|%/i, 2);
+      const data = [];
+      for (let i = h + 1; i < rows.length; i++) {
+        const r = rows[i] || []; const name = txt(r[0]);
+        if (!name) { if (data.length) break; continue; }
+        if (/^(รวม|total)/i.test(name)) break;
+        const b = num(r[cB]);
+        if (b == null) continue;
+        data.push({department: name, budget_q3: b, share_pct: pct(r[cS])});
+      }
+      return {data, columns: ['department', 'budget_q3', 'share_pct'], meta: [{label: 'ชีต', value: g.name || '(ข้อความจากไฟล์)'}]};
+    }
+    throw new Error('ไม่พบตารางที่มีหัวคอลัมน์ "แผนก" ในไฟล์');
+  }
+});
+
+dash.loader('financials', {
+  description: 'แยกข้อความ CSV ที่ Google Drive ส่งมาเป็นแถวรายไตรมาส (คอลัมน์ Quarter และ Revenue)',
+  fn: ({answer, items}) => {
+    let text = null;
+    const find = (v) => {
+      if (text != null || v == null) return;
+      if (typeof v === 'string') {
+        if (v.trim().startsWith('{')) { try { find(JSON.parse(v)); } catch (e) { /* not JSON */ } if (text != null) return; }
+        if (/quarter/i.test(v) && v.includes(',')) text = v;
+        return;
+      }
+      if (typeof v === 'object') for (const k of Object.keys(v)) find(v[k]);
+    };
+    find(answer); find(items);
+    if (text == null) throw new Error('ไม่พบเนื้อหา CSV ในคำตอบของ Google Drive');
+    const lines = text.replace(/\\(.)/g, '$1').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const head = lines[0].split(',').map((h) => h.trim().toLowerCase());
+    const iq = head.indexOf('quarter'), ir = head.indexOf('revenue');
+    if (iq < 0 || ir < 0) throw new Error('ไม่พบคอลัมน์ Quarter หรือ Revenue ในไฟล์งบการเงิน');
+    const num = (v) => { if (v == null || String(v).trim() === '') return null; const n = Number(String(v).replace(/[,\s]/g, '')); return Number.isFinite(n) ? n : null; };
+    const data = lines.slice(1).map((l) => l.split(',')).filter((c) => c[iq] && c[iq].trim()).map((c) => ({quarter: c[iq].trim(), revenue: num(c[ir])}));
+    return {data, columns: ['quarter', 'revenue']};
+  }
+});
+
+dash.calc('kpi', {
+  title: 'ตัวเลขสรุป (KPI)',
+  description: 'งบรวม Q2/Q3 และ % เปลี่ยนแปลงจากผลรวมทุกหมวด หมวดที่โตเร็วสุดจาก Q3 ÷ Q2 ของแต่ละหมวด และแผนกที่งบ Q3 สูงสุด',
+  inputs: ['categories', 'departments'],
+  fn: (categories, departments) => {
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const cats = categories.filter((r) => r.q2 != null && r.q3 != null);
+    if (!cats.length) return [];
+    const total_q2 = cats.reduce((s, r) => s + r.q2, 0);
+    const total_q3 = cats.reduce((s, r) => s + r.q3, 0);
+    let top = null;
+    for (const r of cats) if (r.q2 > 0) { const g = (r.q3 / r.q2 - 1) * 100; if (!top || g > top.g) top = {r, g}; }
+    const depts = departments.filter((r) => r.budget_q3 != null);
+    const dsum = depts.reduce((s, r) => s + r.budget_q3, 0);
+    const td = depts.reduce((a, r) => (!a || r.budget_q3 > a.budget_q3 ? r : a), null);
+    return [{
+      total_q2, total_q3, diff: total_q3 - total_q2,
+      growth_pct: total_q2 ? r1((total_q3 / total_q2 - 1) * 100) : null,
+      top_cat: top ? top.r.category : null, top_cat_growth: top ? r1(top.g) : null,
+      top_cat_q2: top ? top.r.q2 : null, top_cat_q3: top ? top.r.q3 : null,
+      top_dept: td ? td.department : null, top_dept_budget: td ? td.budget_q3 : null,
+      top_dept_share: td && dsum ? r1(td.budget_q3 / dsum * 100) : null
+    }];
+  }
+});
+
+dash.calc('budget_vs_rev', {
+  title: 'งบประมาณเทียบรายได้จริง',
+  description: 'จับคู่แต่ละไตรมาสในงบการเงินกับงบรวมทุกหมวด: Q2 ใช้ยอดจริง Q3 ใช้ยอดเสนอ ไตรมาสอื่นไม่มีงบในไฟล์',
+  inputs: ['categories', 'financials'],
+  fn: (categories, financials) => {
+    const cats = categories.filter((r) => r.q2 != null && r.q3 != null);
+    const budget = cats.length ? {Q2: cats.reduce((s, r) => s + r.q2, 0), Q3: cats.reduce((s, r) => s + r.q3, 0)} : {};
+    return financials.map((f) => {
+      const key = (String(f.quarter).match(/Q[1-4]/i) || [''])[0].toUpperCase();
+      const b = budget[key] ?? null;
+      return {quarter: f.quarter, quarter_key: key, revenue: f.revenue, budget: b,
+        budget_pct_of_revenue: b != null && f.revenue ? Math.round(b / f.revenue * 1000) / 10 : null};
+    });
+  }
+});
+</script>
+
+<script>
+window.bqFmt = {
+  baht: (v) => v == null ? '—' : d3.format(',')(Math.round(v)),
+  short: (v) => v == null ? '' : d3.format('.3~s')(v),
+  pct: (v) => v == null ? '—' : d3.format('+.1~f')(v) + '%',
+  share: (v) => v == null ? '—' : d3.format('.1~f')(v) + '%'
+};
+window.bqEmpty = (el, status, msg) => {
+  el.replaceChildren();
+  el.classList.toggle('dash-skeleton', status === 'loading');
+  if (status === 'error' || status === 'missing') { const p = document.createElement('p'); p.className = 'bq-error'; p.textContent = msg; el.append(p); }
+  else if (status !== 'loading') el.textContent = '—';
+};
+window.bqTip = (tip, host, ev, title, lines) => {
+  const node = tip.node(); node.replaceChildren();
+  const t = document.createElement('div'); t.textContent = title; t.style.fontWeight = 'var(--cds-font-weight-medium)'; node.append(t);
+  lines.forEach(([k, v]) => { const row = document.createElement('div'); const a = document.createElement('span'); a.className = 'm'; a.textContent = k + ' '; const b = document.createElement('span'); b.textContent = v; row.append(a, b); node.append(row); });
+  const [px, py] = d3.pointer(ev, host);
+  const w = node.offsetWidth, hw = host.clientWidth;
+  tip.style('left', Math.max(0, Math.min(px + 12, hw - w)) + 'px').style('top', Math.max(0, py - node.offsetHeight - 10) + 'px').style('opacity', 1);
+};
+window.bqText = (name, src, pick) => dash.draw(name, (el) => {
+  const d = dash.data(src);
+  const v = d.status === 'ok' && Array.isArray(d.data) && d.data.length ? pick(d.data) : null;
+  el.textContent = v == null ? (el.tagName === 'TD' ? '' : '—') : v;
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+});
+window.bqSort = {cat: {key: 'q3', dir: 'descending'}, dept: {key: 'budget_q3', dir: 'descending'}};
+window.bqTable = (tb, src, sortName, cols, span) => {
+  const d = dash.data(src); tb.replaceChildren();
+  if (d.status !== 'ok') {
+    const td = tb.insertRow().insertCell(); td.colSpan = span;
+    td.textContent = d.status === 'error' || d.status === 'missing' ? 'โหลดข้อมูลไม่สำเร็จ' : (d.status === 'loading' ? 'กำลังโหลด…' : '—');
+    td.className = d.status === 'error' || d.status === 'missing' ? 'bq-error' : 'bq-muted';
+    return;
+  }
+  let rows = d.data.slice();
+  const s = sortName ? window.bqSort[sortName] : null;
+  if (s) {
+    const sign = s.dir === 'ascending' ? 1 : -1;
+    rows.sort((a, b) => { const x = a[s.key], y = b[s.key]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'th')) * sign; });
+  }
+  rows.forEach((r) => { const tr = tb.insertRow(); cols.forEach((c) => { const td = tr.insertCell(); if (c.num) td.className = 'n'; td.textContent = c.fmt ? c.fmt(r[c.key]) : (r[c.key] ?? '—'); }); });
+};
+</script>
+
+<script>
+document.querySelectorAll('.bq-sw-q3').forEach((s) => { s.style.background = dash.colors[0]; });
+document.querySelectorAll('.bq-sw-rev').forEach((s) => { s.style.background = dash.colors[1]; });
+
+const F = window.bqFmt;
+const first = (f) => (rows) => rows[0][f];
+bqText('l-total', 'kpi', (r) => r[0].total_q3 == null ? null : F.baht(r[0].total_q3));
+bqText('l-dir', 'kpi', (r) => r[0].growth_pct == null ? null : (r[0].growth_pct >= 0 ? 'เพิ่มขึ้น' : 'ลดลง'));
+bqText('l-growth', 'kpi', (r) => r[0].growth_pct == null ? null : F.share(Math.abs(r[0].growth_pct)));
+bqText('l-cat', 'kpi', first('top_cat'));
+bqText('l-dept', 'kpi', first('top_dept'));
+bqText('k-total', 'kpi', (r) => F.baht(r[0].total_q3));
+bqText('k-total-q2', 'kpi', (r) => F.baht(r[0].total_q2));
+bqText('k-growth', 'kpi', (r) => F.pct(r[0].growth_pct));
+bqText('k-diff', 'kpi', (r) => r[0].diff == null ? null : d3.format('+,')(r[0].diff));
+bqText('k-cat', 'kpi', first('top_cat'));
+bqText('k-cat-growth', 'kpi', (r) => F.pct(r[0].top_cat_growth));
+bqText('k-cat-q2', 'kpi', (r) => F.baht(r[0].top_cat_q2));
+bqText('k-cat-q3', 'kpi', (r) => F.baht(r[0].top_cat_q3));
+bqText('k-dept', 'kpi', first('top_dept'));
+bqText('k-dept-budget', 'kpi', (r) => F.baht(r[0].top_dept_budget));
+bqText('k-dept-share', 'kpi', (r) => F.share(r[0].top_dept_share));
+bqText('f-q2', 'kpi', (r) => F.baht(r[0].total_q2));
+bqText('f-q3', 'kpi', (r) => F.baht(r[0].total_q3));
+bqText('f-growth', 'kpi', (r) => F.pct(r[0].growth_pct));
+const rvPick = (k) => (rows) => { const r = rows.find((x) => x.quarter_key === k); return r && r.budget_pct_of_revenue != null ? F.share(r.budget_pct_of_revenue) : null; };
+bqText('rv-q2', 'budget_vs_rev', rvPick('Q2'));
+bqText('rv-q3', 'budget_vs_rev', rvPick('Q3'));
+bqText('fs-year', 'financials', (rows) => { const ys = [...new Set(rows.map((r) => (String(r.quarter).match(/\d{4}/) || [])[0]).filter(Boolean))]; return ys.length ? ys.join(', ') : null; });
+
+dash.draw('bars', (el) => {
+  const d = dash.data('categories');
+  if (d.status !== 'ok') { bqEmpty(el, d.status, 'โหลดข้อมูลหมวดงบไม่สำเร็จ'); return; }
+  const rows = d.data.filter((r) => r.q2 != null || r.q3 != null);
+  el.classList.remove('dash-skeleton'); el.replaceChildren();
+  if (!rows.length) { el.textContent = 'ไม่มีข้อมูลหมวดงบ'; return; }
+  const W = Math.max(280, el.clientWidth || 600);
+  const band = 48, top = 4, bottom = 26, plotH = band * rows.length;
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'กราฟแท่งเทียบงบ Q2 จริงกับ Q3 เสนอ แยกตามหมวด').attr('width', W);
+  const meas = svg.append('g'); let maxL = 0;
+  rows.forEach((r) => { maxL = Math.max(maxL, meas.append('text').text(r.category).node().getComputedTextLength()); });
+  meas.remove();
+  const left = Math.min(maxL + 10, W * 0.42), right = 50, H = top + plotH + bottom;
+  svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.q2 || 0, r.q3 || 0)) || 1]).nice().range([left, W - right]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.category)).range([top, top + plotH]).paddingInner(0.22);
+  const sub = d3.scaleBand().domain(['q2', 'q3']).range([0, y.bandwidth()]).padding(0.08);
+  svg.append('g').attr('transform', `translate(0,${top + plotH})`)
+    .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - left - right) / 80))).tickFormat(d3.format('.2~s')).tickSizeOuter(0))
+    .call((g) => g.select('.domain').remove())
+    .call((g) => g.selectAll('line').attr('y2', -plotH).style('stroke', 'var(--cds-chart-grid)'));
+  svg.append('g').selectAll('text').data(rows).join('text')
+    .attr('x', left - 8).attr('y', (r) => y(r.category) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.category);
+  const color = {q2: 'var(--cds-chart-muted)', q3: dash.colors[0]};
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${y(r.category)})`);
+  ['q2', 'q3'].forEach((k) => {
+    g.append('rect').attr('x', left).attr('y', sub(k)).attr('height', sub.bandwidth()).attr('rx', 2)
+      .attr('width', (r) => Math.max(0, x(r[k] || 0) - left)).style('fill', color[k]);
+    g.append('text').attr('x', (r) => x(r[k] || 0) + 4).attr('y', sub(k) + sub.bandwidth() / 2).attr('dy', '0.35em').text((r) => F.short(r[k]));
+  });
+  const tip = d3.select(el).append('div').attr('class', 'bq-tip');
+  g.append('rect').attr('x', 0).attr('width', W).attr('height', y.bandwidth()).style('fill', 'transparent')
+    .on('pointerenter pointermove', (ev, r) => bqTip(tip, el, ev, r.category, [['Q2 จริง', F.baht(r.q2) + ' บาท'], ['Q3 เสนอ', F.baht(r.q3) + ' บาท'], ['เปลี่ยนแปลง', F.pct(r.change_pct)]]))
+    .on('pointerleave', () => tip.style('opacity', 0));
+});
+
+dash.draw('donut', (el) => {
+  const d = dash.data('departments');
+  if (d.status !== 'ok') { bqEmpty(el, d.status, 'โหลดข้อมูลแผนกไม่สำเร็จ'); return; }
+  const rows = d.data.filter((r) => r.budget_q3 > 0);
+  el.classList.remove('dash-skeleton'); el.replaceChildren();
+  if (!rows.length) { el.textContent = 'ไม่มีข้อมูลแผนก'; return; }
+  const W = Math.max(220, el.clientWidth || 320), S = Math.min(W, 280), R = S / 2;
+  const total = d3.sum(rows, (r) => r.budget_q3);
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'กราฟโดนัทสัดส่วนงบ Q3 แยกตามแผนก').attr('width', W).attr('height', S).attr('viewBox', `0 0 ${W} ${S}`);
+  const g = svg.append('g').attr('transform', `translate(${W / 2},${R})`);
+  const arcs = d3.pie().sort(null).value((r) => r.budget_q3)(rows);
+  const arc = d3.arc().innerRadius(R * 0.62).outerRadius(R - 2).padAngle(0.012).cornerRadius(2);
+  const tip = d3.select(el).append('div').attr('class', 'bq-tip');
+  g.selectAll('path').data(arcs).join('path').attr('d', arc).style('fill', (a, i) => dash.colors[i % dash.colors.length])
+    .on('pointerenter pointermove', (ev, a) => bqTip(tip, el, ev, a.data.department, [['งบ Q3', F.baht(a.data.budget_q3) + ' บาท'], ['สัดส่วน', F.share(a.data.share_pct != null ? a.data.share_pct : a.data.budget_q3 / total * 100)]]))
+    .on('pointerleave', () => tip.style('opacity', 0));
+  g.append('text').attr('class', 'bq-donut-total').attr('text-anchor', 'middle').attr('dy', '0.1em').text(F.short(total));
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '1.6em').text('บาท รวมทุกแผนก');
+});
+
+dash.draw('dept-legend', (ul) => {
+  const d = dash.data('departments'); ul.replaceChildren();
+  if (d.status !== 'ok') return;
+  const rows = d.data.filter((r) => r.budget_q3 > 0);
+  const total = d3.sum(rows, (r) => r.budget_q3);
+  rows.forEach((r, i) => {
+    const li = document.createElement('li');
+    const sw = document.createElement('span'); sw.className = 'bq-sw'; sw.style.background = dash.colors[i % dash.colors.length];
+    const name = document.createElement('span'); name.textContent = r.department;
+    const v = document.createElement('span'); v.className = 'v'; v.textContent = F.share(r.share_pct != null ? r.share_pct : r.budget_q3 / total * 100);
+    li.append(sw, name, v); ul.append(li);
+  });
+});
+
+dash.draw('rev', (el) => {
+  const d = dash.data('budget_vs_rev');
+  if (d.status !== 'ok') { bqEmpty(el, d.status, 'โหลดข้อมูลรายได้ไม่สำเร็จ'); return; }
+  const rows = d.data;
+  el.classList.remove('dash-skeleton'); el.replaceChildren();
+  if (!rows.length) { el.textContent = 'ไม่มีข้อมูลรายได้'; return; }
+  const W = Math.max(260, el.clientWidth || 480), H = 280, m = {top: 22, right: 8, bottom: 28, left: 40};
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'กราฟแท่งเทียบรายได้จริงรายไตรมาสกับงบประมาณ Q2 และ Q3').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+  const x = d3.scaleBand().domain(rows.map((r) => r.quarter)).range([m.left, W - m.right]).paddingInner(0.25).paddingOuter(0.1);
+  const sub = d3.scaleBand().domain(['revenue', 'budget']).range([0, x.bandwidth()]).padding(0.08);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.revenue || 0, r.budget || 0)) || 1]).nice().range([H - m.bottom, m.top]);
+  svg.append('g').attr('transform', `translate(${m.left},0)`)
+    .call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('.2~s')).tickSizeOuter(0))
+    .call((g) => g.select('.domain').remove())
+    .call((g) => g.selectAll('line').attr('x2', W - m.left - m.right).style('stroke', 'var(--cds-chart-grid)'));
+  svg.append('g').attr('transform', `translate(0,${H - m.bottom})`).call(d3.axisBottom(x).tickSize(0).tickPadding(8))
+    .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+  const color = {revenue: dash.colors[1], budget: dash.colors[0]};
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.quarter)},0)`);
+  const showLabels = sub.bandwidth() >= 26;
+  ['revenue', 'budget'].forEach((k) => {
+    const gg = g.filter((r) => r[k] != null);
+    gg.append('rect').attr('x', sub(k)).attr('width', sub.bandwidth()).attr('rx', 2)
+      .attr('y', (r) => y(r[k])).attr('height', (r) => Math.max(0, y(0) - y(r[k]))).style('fill', color[k]);
+    if (showLabels) gg.append('text').attr('x', sub(k) + sub.bandwidth() / 2).attr('y', (r) => y(r[k]) - 5).attr('text-anchor', 'middle').text((r) => F.short(r[k]));
+  });
+  const tip = d3.select(el).append('div').attr('class', 'bq-tip');
+  g.append('rect').attr('width', x.bandwidth()).attr('y', m.top).attr('height', H - m.top - m.bottom).style('fill', 'transparent')
+    .on('pointerenter pointermove', (ev, r) => bqTip(tip, el, ev, r.quarter, [['รายได้จริง', F.baht(r.revenue) + ' บาท'], ['งบประมาณ', r.budget == null ? 'ไม่มีในไฟล์งบ' : F.baht(r.budget) + ' บาท'], ['งบ / รายได้', r.budget_pct_of_revenue == null ? '—' : F.share(r.budget_pct_of_revenue)]]))
+    .on('pointerleave', () => tip.style('opacity', 0));
+});
+
+dash.draw('rev-rows', (tb) => bqTable(tb, 'budget_vs_rev', null, [
+  {key: 'quarter'}, {key: 'revenue', num: true, fmt: F.baht}, {key: 'budget', num: true, fmt: F.baht}, {key: 'budget_pct_of_revenue', num: true, fmt: F.share}
+], 4));
+dash.draw('cat-rows', (tb) => bqTable(tb, 'categories', 'cat', [
+  {key: 'category'}, {key: 'q2', num: true, fmt: F.baht}, {key: 'q3', num: true, fmt: F.baht}, {key: 'change_pct', num: true, fmt: F.pct}, {key: 'note'}
+], 5));
+dash.draw('dept-rows', (tb) => bqTable(tb, 'departments', 'dept', [
+  {key: 'department'}, {key: 'budget_q3', num: true, fmt: F.baht}, {key: 'share_pct', num: true, fmt: F.share}
+], 3));
+
+document.querySelectorAll('.bq-table[data-sort]').forEach((table) => {
+  const name = table.getAttribute('data-sort');
+  table.querySelectorAll('th[data-field] button').forEach((btn) => btn.addEventListener('click', () => {
+    const th = btn.closest('th'); const key = th.getAttribute('data-field'); const s = window.bqSort[name];
+    if (s.key === key) s.dir = s.dir === 'descending' ? 'ascending' : 'descending';
+    else { s.key = key; s.dir = th.classList.contains('n') ? 'descending' : 'ascending'; }
+    table.querySelectorAll('th[data-field]').forEach((h) => h.setAttribute('aria-sort', h === th ? s.dir : 'none'));
+    dash.draw(table.getAttribute('data-rows'));
+  }));
+});
+</script>
